@@ -10,7 +10,7 @@ const steps = [
 
 export function Process() {
   return (
-    <section className="border-t border-border py-24 lg:py-32">
+    <section id="process" className="border-t border-border py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <Reveal>
           <p className="text-sm font-semibold tracking-widest text-primary uppercase">Процесс</p>

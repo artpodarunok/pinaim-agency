@@ -89,7 +89,7 @@ export function Services() {
           ))}
         </div>
 
-        <div className="mt-8 grid gap-px overflow-hidden rounded-3xl border border-border bg-border lg:grid-cols-[1.1fr_1fr]">
+        <div id="ppc" className="mt-8 scroll-mt-24 grid gap-px overflow-hidden rounded-3xl border border-border bg-border lg:grid-cols-[1.1fr_1fr]">
           <div className="bg-card p-8 lg:p-12">
             <current.icon className="h-10 w-10 text-primary" />
             <h3 className="mt-6 font-display text-3xl font-bold">{current.title}</h3>

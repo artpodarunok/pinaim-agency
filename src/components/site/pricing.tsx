@@ -119,7 +119,7 @@ export function Pricing() {
         </div>
 
         <Reveal delay={120}>
-          <div className="mt-8 grid gap-px overflow-hidden rounded-3xl border border-border bg-border lg:grid-cols-2">
+          <div id="calculator" className="mt-8 scroll-mt-24 grid gap-px overflow-hidden rounded-3xl border border-border bg-border lg:grid-cols-2">
             <div className="bg-card p-8 lg:p-12">
               <h3 className="font-display text-2xl font-bold">Рассчитать стоимость продвижения</h3>
               <p className="mt-2 text-sm text-muted-foreground">
