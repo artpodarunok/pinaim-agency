@@ -8,9 +8,10 @@ const leadSchema = z.object({
   source: z.string().trim().max(80).optional(),
 });
 
-// Группа была преобразована в супергруппу, поэтому основной ID — с префиксом -100.
-const CHAT_ID = "-1004373285241";
-const LEGACY_CHAT_ID = "-5392774031";
+// Keep existing deployments working until their server token is switched.
+const PINAIM_BOT_ID = "9205240303";
+const PINAIM_CHAT_ID = "-5471566136";
+const PREVIOUS_CHAT_ID = "-1004373285241";
 
 function escapeHtml(value: string) {
   return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -45,13 +46,12 @@ export const sendLead = createServerFn({ method: "POST" })
       return { status: response.status, result };
     };
 
-    let { status, result } = await send(CHAT_ID);
+    const chatId = token.startsWith(PINAIM_BOT_ID + ":") ? PINAIM_CHAT_ID : PREVIOUS_CHAT_ID;
+    let { status, result } = await send(chatId);
 
-    // Фолбэк на старый ID группы / новый ID после миграции.
-    if (!result.ok) {
-      const fallback = result.parameters?.migrate_to_chat_id ?? LEGACY_CHAT_ID;
-      console.error(`Telegram retry with chat_id ${fallback}: ${result.description}`);
-      ({ status, result } = await send(fallback));
+    const migratedChatId = result.parameters?.migrate_to_chat_id;
+    if (!result.ok && migratedChatId) {
+      ({ status, result } = await send(migratedChatId));
     }
 
     if (!result.ok) {
