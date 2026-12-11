@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { CheckCircle2, MessageCircle, Send } from "lucide-react";
+import { CheckCircle2, Send } from "lucide-react";
+import { telegramUrl } from "@/components/site/contact";
 
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
@@ -66,20 +67,12 @@ function ThankYou() {
               Вернуться на сайт
             </Link>
             <a
-              href="https://t.me/managaaaaa"
+              href={telegramUrl}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-5 py-3.5 text-sm font-semibold transition hover:border-primary hover:text-primary"
             >
               <Send className="h-4 w-4 text-primary" /> Telegram
-            </a>
-            <a
-              href="https://wa.me/79152336011"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-5 py-3.5 text-sm font-semibold transition hover:border-primary hover:text-primary"
-            >
-              <MessageCircle className="h-4 w-4 text-primary" /> WhatsApp
             </a>
           </div>
         </div>

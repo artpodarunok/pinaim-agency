@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { telegramUrl } from "@/components/site/contact";
 import { Header } from "@/components/site/header";
 import { Hero } from "@/components/site/hero";
 import { Services } from "@/components/site/services";
@@ -38,8 +39,7 @@ export const Route = createFileRoute("/")({
           "@type": "ProfessionalService",
           name: "PinAim.agency",
           description,
-          telephone: "+7 915 233-60-11",
-          email: "hello@pinaim.agency",
+          sameAs: [telegramUrl],
           address: {
             "@type": "PostalAddress",
             addressLocality: "Москва",

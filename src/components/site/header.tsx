@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Menu, X, Phone } from "lucide-react";
+import { Menu, Send, X } from "lucide-react";
+import { telegramUrl } from "@/components/site/contact";
 import { cn } from "@/lib/utils";
 
 const nav = [
@@ -53,10 +54,12 @@ export function Header() {
 
         <div className="flex items-center gap-3">
           <a
-            href="tel:+79152336011"
+            href={telegramUrl}
+            target="_blank"
+            rel="noreferrer"
             className="hidden items-center gap-2 text-sm font-medium text-foreground/90 transition hover:text-primary md:flex"
           >
-            <Phone className="h-4 w-4" /> +7 915 233-60-11
+            <Send className="h-4 w-4" /> Telegram
           </a>
           <a
             href="#lead"
