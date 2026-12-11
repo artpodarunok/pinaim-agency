@@ -47,14 +47,22 @@ const goals = [
   { id: "scale", label: "Масштабирование" },
 ];
 
+const dollars = new Intl.NumberFormat("ru-RU", {
+  style: "currency",
+  currency: "USD",
+  currencyDisplay: "narrowSymbol",
+  minimumFractionDigits: 0,
+});
+
 export function Pricing() {
   const [niche, setNiche] = useState(niches[0]!.name);
-  const [budget, setBudget] = useState(300000);
+  const [budget, setBudget] = useState(3000);
   const [goal, setGoal] = useState(goals[0]!.id);
 
   const calc = useMemo(() => {
     const nk = niches.find((n) => n.name === niche)!.k;
-    const cpl = Math.max(350, Math.round((2600 - budget / 900) * nk * (goal === "cpl" ? 0.82 : 1)));
+    const estimatedCpl = (26 - budget / 900) * nk * (goal === "cpl" ? 0.82 : 1);
+    const cpl = Math.max(3.5, Math.round(estimatedCpl * 100) / 100);
     const leads = Math.round(budget / cpl);
     return { cpl, leads };
   }, [budget, goal, niche]);
@@ -141,13 +149,13 @@ export function Pricing() {
 
                 <div>
                   <p className="mb-3 text-xs tracking-widest text-muted-foreground uppercase">
-                    Рекламный бюджет: {budget.toLocaleString("ru-RU")} ₽/мес
+                    Рекламный бюджет: {dollars.format(budget)}/мес
                   </p>
                   <input
                     type="range"
-                    min={50000}
-                    max={2000000}
-                    step={10000}
+                    min={500}
+                    max={20000}
+                    step={100}
                     value={budget}
                     aria-label="Рекламный бюджет"
                     onChange={(e) => setBudget(Number(e.target.value))}
@@ -204,7 +212,7 @@ export function Pricing() {
                     </div>
                     <div>
                       <div className="font-display text-3xl font-bold">
-                        ~{calc.cpl.toLocaleString("ru-RU")} ₽
+                        ~{dollars.format(calc.cpl)}
                       </div>
                       <p className="mt-1 text-sm text-muted-foreground">прогноз CPL</p>
                     </div>
