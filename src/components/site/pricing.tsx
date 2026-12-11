@@ -7,13 +7,11 @@ import { cn } from "@/lib/utils";
 const plans = [
   {
     name: "Старт",
-    price: "от 60 000 ₽/мес",
     for: "Один канал, быстрый запуск",
     features: ["Аудит и стратегия", "Контекст или таргет", "До 3 посадочных", "Отчёт раз в месяц"],
   },
   {
     name: "Рост",
-    price: "от 120 000 ₽/мес",
     for: "Два канала и масштабирование",
     features: [
       "Контекст + таргет",
@@ -25,7 +23,6 @@ const plans = [
   },
   {
     name: "Комплекс",
-    price: "от 250 000 ₽/мес",
     for: "Маркетинг под ключ",
     features: [
       "Все каналы + SEO",
@@ -45,9 +42,9 @@ const niches = [
   { name: "Другое", k: 1.05 },
 ];
 const goals = [
-  { id: "leads", label: "Больше заявок", k: 1 },
-  { id: "cpl", label: "Снизить стоимость лида", k: 1.1 },
-  { id: "scale", label: "Масштабирование", k: 1.25 },
+  { id: "leads", label: "Больше заявок" },
+  { id: "cpl", label: "Снизить стоимость лида" },
+  { id: "scale", label: "Масштабирование" },
 ];
 
 export function Pricing() {
@@ -56,12 +53,10 @@ export function Pricing() {
   const [goal, setGoal] = useState(goals[0]!.id);
 
   const calc = useMemo(() => {
-    const k = goals.find((g) => g.id === goal)!.k;
     const nk = niches.find((n) => n.name === niche)!.k;
-    const fee = Math.round((45000 + budget * 0.12) * k);
     const cpl = Math.max(350, Math.round((2600 - budget / 900) * nk * (goal === "cpl" ? 0.82 : 1)));
     const leads = Math.round(budget / cpl);
-    return { fee, cpl, leads };
+    return { cpl, leads };
   }, [budget, goal, niche]);
 
   return (
@@ -90,7 +85,7 @@ export function Pricing() {
                 )}
                 <h3 className="font-display text-2xl font-bold">{p.name}</h3>
                 <p className="mt-1 text-sm text-muted-foreground">{p.for}</p>
-                <p className="mt-5 font-display text-2xl font-bold text-primary">{p.price}</p>
+                <p className="mt-5 font-display text-2xl font-bold text-primary">Договорная</p>
                 <ul className="mt-6 grid flex-1 gap-3">
                   {p.features.map((f) => (
                     <li key={f} className="flex gap-3 text-sm">
@@ -196,7 +191,7 @@ export function Pricing() {
               <div className="mt-6 grid gap-6">
                   <div>
                     <div className="font-display text-4xl font-bold text-primary">
-                      {calc.fee.toLocaleString("ru-RU")} ₽
+                      Договорная
                     </div>
                     <p className="mt-1 text-sm text-muted-foreground">стоимость работ в месяц</p>
                   </div>

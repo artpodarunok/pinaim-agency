@@ -40,11 +40,6 @@ export const Route = createFileRoute("/")({
           name: "PinAim.agency",
           description,
           sameAs: [telegramUrl],
-          address: {
-            "@type": "PostalAddress",
-            addressLocality: "Москва",
-            streetAddress: "ул. Лесная, 7, офис 402",
-          },
           aggregateRating: {
             "@type": "AggregateRating",
             ratingValue: "4.9",

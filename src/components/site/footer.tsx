@@ -47,7 +47,6 @@ export function Footer() {
             >
               Telegram {telegramUsername}
             </a>
-            <p className="text-sm text-muted-foreground">Москва, ул. Лесная, 7, офис 402</p>
           </div>
         </div>
 
