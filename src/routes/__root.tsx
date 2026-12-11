@@ -114,6 +114,18 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){window.dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
+var gtmScript = document.createElement('script');
+gtmScript.async = true;
+gtmScript.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WZWBTWN9';
+document.head.appendChild(gtmScript);`,
+          }}
+        />
       </head>
       <body>
         {children}
